@@ -76,7 +76,7 @@ footer{background:#281638;color:#fff;text-align:center;padding:28px 15px;margin-
 
 <section id="login" class="page">
   <div class="card auth-card">
-    <div class="section-title"><h2>Welcome Back</h2><p>Login to your AMORA account.</p></div>
+    <div class="section-title"><h2>Welcome Back</h2><p>Login to your AMORA account.</p><small style="color:#756b7d">AMORA build 2026-12-28 B</small></div>
     <div id="loginStatus" class="status" role="status"></div>
     <form id="loginForm">
       <div class="form-group"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" required autocomplete="email"></div>
@@ -175,10 +175,22 @@ function showPage(page) {
   if (page === "inbox") loadMatches();
 }
 function updateNavigation() {
-  document.getElementById("inboxNav").classList.toggle("hidden", !currentUser);
-  document.getElementById("loginNav").classList.toggle("hidden", !!currentUser);
-  document.getElementById("profileNav").classList.toggle("hidden", !currentUser);
-  document.getElementById("logoutNav").classList.toggle("hidden", !currentUser);
+  const loggedIn = Boolean(currentUser);
+  const states = {
+    inboxNav: !loggedIn,
+    loginNav: loggedIn,
+    profileNav: !loggedIn,
+    logoutNav: !loggedIn
+  };
+  for (const [id, hidden] of Object.entries(states)) {
+    const el = document.getElementById(id);
+    if (!el) {
+      console.warn("AMORA: missing navigation element", id);
+      continue;
+    }
+    el.hidden = hidden;
+    if (el.classList) el.classList.toggle("hidden", hidden);
+  }
 }
 function requireDatabase(statusId) {
   if (db) return true;
@@ -248,7 +260,7 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     document.getElementById("loginForm").reset();
     showPage("discover");
   } catch (err) {
-    showStatus("loginStatus", err.message || "Login failed.", true);
+    showStatus("loginStatus", (err.message || "Login failed.") + (String(err.message).includes("classList") ? " [Build B: post-login error]" : ""), true);
   } finally {
     button.disabled = false; button.textContent = "Login";
   }
