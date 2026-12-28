@@ -233,23 +233,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
  let serial=0;
  async function refresh(){
   const n=++serial, plan=$p("amoraPlan"), status=$p("amoraSubscriptionStatus");
-  plan.textContent="Free";status.textContent="Checking membership…";
-  if(!db){status.textContent="Membership status unavailable. No payment has been taken.";return}
+  plan.textContent="Checking…";status.textContent="Checking membership…";
+  const fail=(stage,e)=>{if(n!==serial)return;plan.textContent="Status unavailable";const code=String(e?.code||e?.status||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,30);status.textContent="Could not verify membership ("+stage+(code?": "+code:"")+"). Please refresh or sign in again. No payment was taken.";};
+  if(!db){fail("connection",null);return}
   try{
    const {data:session,error:authError}=await db.auth.getSession();
-   if(authError)throw authError;
+   if(authError){fail("session",authError);return}
    if(n!==serial)return;
-   if(!session.session){status.textContent="Log in to view your membership. Free browsing requires an account.";return}
+   if(!session?.session){plan.textContent="Sign in";status.textContent="Log in to view your membership.";return}
    const uid=session.session.user.id;
    const {data,error}=await db.from("amora_memberships").select("plan,status,current_period_end").eq("user_id",uid).maybeSingle();
    if(n!==serial)return;
-   const {data:latest}=await db.auth.getSession();
-   if(latest.session?.user?.id!==uid)return;
-   if(error)throw error;
-   const active=data?.status==="active"&&["gold","platinum"].includes(data.plan)&&(!data.current_period_end||Date.parse(data.current_period_end)>Date.now());
-   if(active){plan.textContent=data.plan==="gold"?"AMORA Gold":"AMORA Platinum";status.textContent="Active membership"+(data.current_period_end?" · Until "+new Date(data.current_period_end).toLocaleDateString():"");}
-   else{status.textContent=data?.status==="past_due"?"Payment issue: membership not active.":data?.status==="canceled"?"Subscription canceled or inactive.":"Free membership · No paid subscription active."}
-  }catch(e){if(n===serial){plan.textContent="Status unavailable";status.textContent="Could not verify membership. Free access remains available."}}
+   if(error){fail("database",error);return}
+   const active=data?.status==="active"&&["gold","platinum"].includes(data.plan)&&data.current_period_end&&Date.parse(data.current_period_end)>Date.now();
+   if(active){plan.textContent=data.plan==="gold"?"AMORA Gold":"AMORA Platinum";status.textContent="Active membership · Until "+new Date(data.current_period_end).toLocaleDateString();}
+   else{plan.textContent="Free";status.textContent=data?.status==="past_due"?"Payment issue: paid access not active.":data?.status==="canceled"?"Paid subscription canceled or inactive.":"Free membership · No paid subscription active."}
+  }catch(e){fail("request",e)}
  }
  $p("amoraRefresh").addEventListener("click",refresh);
  $p("membership").addEventListener("click",e=>{if(e.target.closest('[data-amora-plan="free"]')){if(currentUser)showPage("discover");else showPage("register")}});
