@@ -103,6 +103,45 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
   input,textarea,select{scroll-margin-bottom:var(--mobile-nav-space)}
 }
 
+
+/* Independent viewport-level mobile navigation, four explicit equal columns. */
+@media screen and (max-width:850px){
+  html{scroll-padding-bottom:100px}
+  body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+  body > nav.mobile-bottom{
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-rows:1fr!important;position:fixed!important;
+    inset:auto 0 0 0!important;width:100%!important;max-width:none!important;
+    min-height:76px!important;margin:0!important;
+    padding:5px 2px calc(7px + env(safe-area-inset-bottom,0px))!important;
+    background:#fff!important;border:0!important;border-top:1px solid #e5dbe5!important;
+    border-radius:14px 14px 0 0!important;box-shadow:0 -3px 15px #32164b25!important;
+    z-index:2147483647!important;visibility:visible!important;opacity:1!important;
+    overflow:visible!important;gap:0!important;
+  }
+  body > nav.mobile-bottom > button{
+    appearance:none!important;-webkit-appearance:none!important;
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;flex:none!important;width:100%!important;min-width:0!important;
+    min-height:55px!important;margin:0!important;padding:4px 0!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;background:transparent!important;color:#873575!important;
+    border:0!important;border-radius:9px!important;box-shadow:none!important;
+    font:600 11px/15px Arial,sans-serif!important;text-align:center!important;
+    overflow:visible!important;white-space:nowrap!important;
+  }
+  body > nav.mobile-bottom > button > .mobile-icon{
+    display:block!important;color:#873575!important;font:600 24px/26px Arial,sans-serif!important;
+    visibility:visible!important;opacity:1!important;
+  }
+  body > nav.mobile-bottom > button > .mobile-label{
+    display:block!important;color:#873575!important;font:600 11px/15px Arial,sans-serif!important;
+    visibility:visible!important;opacity:1!important;white-space:nowrap!important;
+  }
+  body > nav.mobile-bottom > button.selected{background:#f5e8f1!important}
+  body > footer{padding-bottom:24px!important}
+}
+
 </style>
 </head>
 <body>
@@ -120,9 +159,10 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 <section id="inbox" class="page"><div class="card"><h2>Messages & Matches</h2><div id="inboxStatus" class="status" role="status"></div><div id="matchesList" class="matches"></div><div id="conversation" hidden><h3 id="chatName"></h3><div id="chatHistory" class="chat-history" aria-live="polite"></div><form id="messageForm" class="chat-form"><textarea id="messageText" rows="2" maxlength="2000" required placeholder="Write a message"></textarea><button class="primary" id="sendButton">Send</button></form></div></div></section>
 <section id="profile" class="page"><div class="card auth-card"><div class="section-title"><h2>My AMORA Profile</h2><p>Keep your profile up to date.</p></div><div id="profileStatus" class="status" role="status"></div><form id="profileForm"><div class="form-group"><label for="photoFile">Profile photo (JPEG, PNG or WebP, maximum 5 MB)</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"><button type="button" class="secondary" id="uploadPhoto">Upload Photo</button><img id="photoPreview" class="photo-preview" alt="Your profile photo" hidden></div><div class="form-group"><label for="editName">Display name</label><input id="editName" maxlength="60" required></div><div class="form-group"><label for="editAge">Age</label><input id="editAge" type="number" min="18" max="100" required></div><div class="form-group"><label for="editLocation">Country / Location</label><input id="editLocation" maxlength="100" required></div><div class="form-group"><label for="editBio">About me</label><textarea id="editBio" rows="4" maxlength="500"></textarea></div><button class="primary full" id="saveProfileButton">Save Profile</button></form></div></section>
 <section id="membership" class="page"><div class="section-title"><h2>AMORA Membership</h2><p>Choose the membership that suits you.</p></div><div class="card pricing"><div class="price-card"><h3>Free</h3><div class="price">$0</div><p>Create your profile</p><p>Discover members</p><p>Send likes</p><button class="primary full" data-page="register">Join Free</button></div><div class="price-card"><span class="badge">PREMIUM</span><h3>AMORA Premium</h3><div class="price">Coming Soon</div><p>Enhanced member experience</p><p>Additional premium features planned</p><p>Secure subscription payments planned</p><button class="secondary full" disabled>Coming Soon</button></div></div><p class="muted">Premium subscriptions are not yet available. No payment is collected on this page.</p></section>
-</main><nav class="mobile-bottom" aria-label="Quick navigation"><button data-page="discover"><span>⌕</span>Discover</button><button data-page="inbox"><span>♥</span>Matches</button><button data-page="inbox"><span>▣</span>Messages</button><button data-page="profile"><span>♙</span>My Profile</button></nav>
+</main>
 <aside class="right"><div class="panel"><h3>Your Account</h3><p>Welcome to AMORA</p><button class="primary full" data-page="login">Login</button><p>Not a member yet?</p><button class="secondary full" data-page="register">Join Now</button></div><div class="panel"><h3>Why Choose AMORA?</h3><p>✓ Real member accounts</p><p>✓ Worldwide connections</p><p>✓ Free & Premium options</p><p>✓ Meaningful relationships</p></div></aside>
 </div><footer><h2>AMORA ❤️</h2><p>Respect • Honesty • Meaningful Relationships</p><p>© 2026 AMORA. All rights reserved.</p></footer>
+<nav class="mobile-bottom" aria-label="Quick navigation"><button type="button" data-page="discover" aria-label="Discover"><span class="mobile-icon" aria-hidden="true">⌕</span><span class="mobile-label">Discover</span></button><button type="button" data-page="inbox" aria-label="Matches"><span class="mobile-icon" aria-hidden="true">♥</span><span class="mobile-label">Matches</span></button><button type="button" data-page="inbox" aria-label="Messages"><span class="mobile-icon" aria-hidden="true">▣</span><span class="mobile-label">Messages</span></button><button type="button" data-page="profile" aria-label="My Profile"><span class="mobile-icon" aria-hidden="true">♙</span><span class="mobile-label">My Profile</span></button></nav>
 <script>
 const SUPABASE_URL="https://ijpluzbktngurookrgfz.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
