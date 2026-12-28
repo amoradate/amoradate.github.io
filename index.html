@@ -499,9 +499,7 @@ async function refreshPresence(){
 async function likeMember(id){
   if(!currentUser){showPage("login");return;}
   try{
-    const {error}=await db.from("amora_likes").upsert({liker_id:currentUser.id,liked_id:id},{onConflict:"liker_id,liked_id",ignoreDuplicates:true});
-    if(error)throw error;
-    const {data,error:rpcError}=await db.rpc("amora_accept_match",{other_user:id});
+    const {data,error:rpcError}=await db.rpc("amora_like_member",{other_user:id});
     if(rpcError)throw rpcError;
     alert(data?"It's a match! Open Messages to chat.":"Like saved. If they like you back, you can chat.");
   }catch(e){showStatus("discoverStatus","Like could not be saved: "+e.message,true);}
