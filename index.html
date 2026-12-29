@@ -242,6 +242,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
    if(n!==serial)return;
    if(!session?.session){plan.textContent="Sign in";status.textContent="Log in to view your membership.";return}
    const uid=session.session.user.id;
+   const test=await db.from("amora_sandbox_memberships").select("premium_tier,expires_at").eq("user_id",uid).maybeSingle();
+   if(n!==serial)return;
+   if(!test.error&&test.data&&Date.parse(test.data.expires_at)>Date.now()){plan.textContent="AMORA "+test.data.premium_tier+" (sandbox)";status.textContent="Test membership active · Until "+new Date(test.data.expires_at).toLocaleDateString()+" · No real payment.";return;}
+
    const {data,error}=await db.from("amora_memberships").select("plan,premium_tier,subscription_status,expires_at").eq("user_id",uid).maybeSingle();
    if(n!==serial)return;
    if(error){fail("database",error);return}
@@ -267,6 +271,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
  $p("membership").addEventListener("click",e=>{if(e.target.closest('[data-amora-plan="free"]')){if(currentUser)showPage("discover");else showPage("register")}});
  document.addEventListener("click",e=>{if(e.target.closest('[data-page="membership"]'))refresh()});
  if(db)db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+ if(new URLSearchParams(location.search).has("payment")){showPage("membership");setTimeout(refresh,1000);}
  refresh();
 })();
 </script>
