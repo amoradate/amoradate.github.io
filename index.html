@@ -287,7 +287,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
  $p("membership").addEventListener("click",e=>{if(e.target.closest('[data-amora-plan="free"]')){if(currentUser)showPage("discover");else showPage("register")}});
  document.addEventListener("click",e=>{if(e.target.closest('[data-page="membership"]'))refresh()});
  if(db)db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
- if(new URLSearchParams(location.search).has("payment")){showPage("membership");setTimeout(refresh,1000);}
+ if(new URLSearchParams(location.search).has("payment")){
+ showPage("membership");
+ const params=new URLSearchParams(location.search);
+ const tracking=params.get("OrderTrackingId")||params.get("orderTrackingId");
+ if(params.get("payment")==="cancelled"){checkoutMessage("Sandbox checkout was cancelled. No payment is confirmed.");}
+ else if(!tracking){checkoutMessage("Returned from Pesapal sandbox. Tap Refresh membership to check your access; this page alone does not confirm payment.");setTimeout(refresh,1000);}
+ else {
+ checkoutMessage("Checking your Pesapal sandbox payment…");
+ let tries=0;
+ const checkPayment=async()=>{
+ try{
+ const {data:session}=await db.auth.getSession();
+ if(!session?.session){checkoutMessage("Sign in again, then refresh your membership to verify this sandbox payment.");return;}
+ const {data,error}=await db.rpc("amora_checkout_status",{p_tracking:tracking});
+ if(error)throw error;
+ const order=Array.isArray(data)?data[0]:data;
+ if(order?.status==="sandbox_paid"){await refresh();checkoutMessage("Payment confirmed ✓ AMORA "+order.plan+" sandbox membership is active. No real money was charged.");history.replaceState(null,"",location.pathname+location.hash);return;}
+ if(order?.status==="failed"){checkoutMessage("Pesapal has not confirmed a successful sandbox payment. No real money was charged.");return;}
+ if(++tries<10){setTimeout(checkPayment,3000);return;}
+ checkoutMessage("Payment verification is still pending. Please tap Refresh membership later. No real money was charged.");
+ }catch(e){checkoutMessage("Could not verify this payment yet. Please tap Refresh membership. No real money was charged.");}
+ };setTimeout(checkPayment,1000);
+ }
+}
  refresh();
 })();
 </script>
