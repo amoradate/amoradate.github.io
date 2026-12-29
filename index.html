@@ -254,17 +254,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
    else{plan.textContent="Free";status.textContent=data?.subscription_status==="past_due"?"Payment issue: paid access not active.":data?.subscription_status==="canceled"?"Paid subscription canceled or inactive.":"Free membership · No paid subscription active."}
   }catch(e){fail("request",e)}
  }
+
+ const checkoutNote=document.getElementById("amoraBillingNote");
+ const checkoutFeedback=document.createElement("div");
+ checkoutFeedback.setAttribute("role","status");
+ checkoutFeedback.setAttribute("aria-live","polite");
+ checkoutFeedback.style.cssText="margin:16px 0;padding:12px;border-radius:10px;background:#f8edf5;color:#39213a;line-height:1.5;overflow-wrap:anywhere";
+ checkoutFeedback.textContent="Sandbox checkout: sign in, then select Gold or Platinum. No real payment will be taken.";
+ document.querySelector(".amora-plans").after(checkoutFeedback);
+ const checkoutMessage=(msg)=>{checkoutFeedback.textContent=msg;if(checkoutNote)checkoutNote.textContent=msg;};
  document.querySelectorAll('[data-amora-plan="gold"],[data-amora-plan="platinum"]').forEach(b=>b.addEventListener("click",async()=>{
- const note=$p("amoraBillingNote"), label=b.textContent; b.disabled=true;b.textContent="Checking…";
+ const label=b.textContent; b.disabled=true;b.textContent="Opening checkout…";
+ checkoutMessage("Preparing "+b.dataset.amoraPlan+" sandbox checkout…");
  try{
- if(!db)throw Error("Database connection unavailable.");
+ if(!db)throw Error("Checkout could not start: database connection unavailable.");
  const {data,error}=await db.auth.getSession();
- if(error||!data.session)throw Error("Please log in to test checkout.");
- const result=await db.functions.invoke("amora-checkout",{body:{plan:b.dataset.amoraPlan}});
- if(result.error){let detail;try{detail=await result.error.context?.json()}catch(_){}throw Error(detail?.message||detail?.error||"Test checkout is unavailable. No charge was made.");}
- if(result.data?.redirect_url){const u=new URL(result.data.redirect_url);if(u.protocol!=="https:"||u.hostname!=="cybqa.pesapal.com")throw Error("Invalid sandbox checkout URL.");note.textContent="Opening Pesapal sandbox…";window.location.assign(u.href);return;}
- note.textContent=result.data?.message||"Test checkout unavailable. No charge was made.";
- }catch(e){note.textContent=e.message;}
+ if(error||!data?.session){checkoutMessage("Please log in first, then return to Premium and tap Test checkout again. No charge was made.");if(typeof showPage==="function")showPage("login");return;}
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
+ let response;try{response=await fetch(db.supabaseUrl+"/functions/v1/amora-checkout",{method:"POST",headers:{"Content-Type":"application/json","apikey":db.supabaseKey,"Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({plan:b.dataset.amoraPlan}),signal:controller.signal});}finally{clearTimeout(timer);}
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error("Checkout not ready (HTTP "+response.status+"): "+(result.message||result.error||"Sandbox configuration or service unavailable")+". No charge was made.");
+ if(!result.redirect_url)throw Error(result.message||"Pesapal did not return a checkout link. No charge was made.");
+ const u=new URL(result.redirect_url);
+ if(u.protocol!=="https:"||u.hostname!=="cybqa.pesapal.com")throw Error("Invalid sandbox checkout link. No charge was made.");
+ checkoutMessage("Pesapal sandbox is ready. If it does not open, use the secure link below.");
+ const link=document.createElement("a");link.href=u.href;link.textContent="Open Pesapal sandbox checkout";link.style.cssText="display:block;margin-top:8px;text-decoration:underline";checkoutFeedback.appendChild(link);
+ window.location.href=u.href;
+ }catch(e){checkoutMessage(e.name==="AbortError"?"Checkout timed out. Please try again. No charge was made.":String(e.message||"Checkout could not start. No charge was made."));}
  finally{b.disabled=false;b.textContent=label;}
  }));
  $p("amoraRefresh").addEventListener("click",refresh);
