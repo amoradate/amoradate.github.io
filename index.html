@@ -242,12 +242,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
    if(n!==serial)return;
    if(!session?.session){plan.textContent="Sign in";status.textContent="Log in to view your membership.";return}
    const uid=session.session.user.id;
-   const {data,error}=await db.from("amora_memberships").select("plan,status,current_period_end").eq("user_id",uid).maybeSingle();
+   const {data,error}=await db.from("amora_memberships").select("plan,subscription_status,expires_at").eq("user_id",uid).maybeSingle();
    if(n!==serial)return;
    if(error){fail("database",error);return}
-   const active=data?.status==="active"&&["gold","platinum"].includes(data.plan)&&data.current_period_end&&Date.parse(data.current_period_end)>Date.now();
-   if(active){plan.textContent=data.plan==="gold"?"AMORA Gold":"AMORA Platinum";status.textContent="Active membership · Until "+new Date(data.current_period_end).toLocaleDateString();}
-   else{plan.textContent="Free";status.textContent=data?.status==="past_due"?"Payment issue: paid access not active.":data?.status==="canceled"?"Paid subscription canceled or inactive.":"Free membership · No paid subscription active."}
+   const active=data?.subscription_status==="active"&&["gold","platinum"].includes(data.plan)&&data.expires_at&&Date.parse(data.expires_at)>Date.now();
+   if(active){plan.textContent=data.plan==="gold"?"AMORA Gold":"AMORA Platinum";status.textContent="Active membership · Until "+new Date(data.expires_at).toLocaleDateString();}
+   else{plan.textContent="Free";status.textContent=data?.subscription_status==="past_due"?"Payment issue: paid access not active.":data?.subscription_status==="canceled"?"Paid subscription canceled or inactive.":"Free membership · No paid subscription active."}
   }catch(e){fail("request",e)}
  }
  $p("amoraRefresh").addEventListener("click",refresh);
