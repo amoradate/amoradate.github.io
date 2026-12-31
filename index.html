@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="amora-release" content="activity-nav-20261231-2"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AMORA - meaningful connections worldwide">
 <title>AMORA | Meet Your Match</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -167,7 +167,20 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 </main>
 <aside class="right"><div class="panel"><h3>Your Account</h3><p>Welcome to AMORA</p><button class="primary full" data-page="login">Login</button><p>Not a member yet?</p><button class="secondary full" data-page="register">Join Now</button></div><div class="panel"><h3>Why Choose AMORA?</h3><p>✓ Real member accounts</p><p>✓ Worldwide connections</p><p>✓ Free & Premium options</p><p>✓ Meaningful relationships</p></div></aside>
 </div><footer><h2>AMORA ❤️</h2><p>Respect • Honesty • Meaningful Relationships</p><p>© 2026 AMORA. All rights reserved.</p></footer>
-<nav class="mobile-bottom" aria-label="Quick navigation"><button type="button" data-page="discover" aria-label="Discover"><span class="mobile-icon" aria-hidden="true">⌕</span><span class="mobile-label">Discover</span></button><button type="button" data-page="inbox" aria-label="Matches"><span class="mobile-icon" aria-hidden="true">♥</span><span class="mobile-label">Matches</span></button><button type="button" data-page="inbox" aria-label="Messages"><span class="mobile-icon" aria-hidden="true">▣</span><span class="mobile-label">Messages</span></button><button type="button" data-page="profile" aria-label="My Profile"><span class="mobile-icon" aria-hidden="true">♙</span><span class="mobile-label">My Profile</span></button></nav>
+<style>
+.amxbar{position:fixed;bottom:0;left:8px;right:8px;z-index:80;background:#7136a8;border-radius:12px 12px 0 0;display:flex;justify-content:space-around;padding:8px 2px max(7px,env(safe-area-inset-bottom));box-shadow:0 2px 14px #32164b55}
+.amxbar button{background:none;color:white;border:0;flex:1;padding:8px 1px;font-size:13px;cursor:pointer}
+.amxbar b{display:block;font-size:24px;line-height:28px}
+.amxpanel{display:none;position:fixed;inset:0;z-index:75;background:white;overflow:auto;padding:20px 16px 90px;color:#33243d}
+.amxpanel.open{display:block}.amxpanel h2{color:#7136a8}
+</style>
+<nav class="amxbar" id="amxBar" aria-label="AMORA activity">
+<button type="button" data-amx="likes"><b>♥</b>Likes</button>
+<button type="button" data-amx="messages"><b>✉</b>Messages <span class="amxcount" id="amxUnread" hidden></span></button>
+<button type="button" data-amx="favorites"><b>★</b>Favorites</button>
+<button type="button" data-amx="views"><b>◉</b>Profile View</button>
+</nav>
+<section class="amxpanel" id="amxPanel"><button class="amxbtn amxback" id="amxClose">← Back</button><h2 id="amxTitle"></h2><div id="amxContent"></div></section>
 <script>
 const SUPABASE_URL="https://ijpluzbktngurookrgfz.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
@@ -317,25 +330,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if
 
 <script>
 (()=>{ 'use strict';
-const client=window.supabase.createClient("https://ijpluzbktngurookrgfz.supabase.co","sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e");
+const client=db; if(!client) return;
 const css=document.createElement('style');css.textContent=`
 .amxbar{position:fixed;bottom:0;left:8px;right:8px;z-index:80;background:#7136a8;border-radius:12px 12px 0 0;display:flex;justify-content:space-around;padding:8px 2px env(safe-area-inset-bottom);box-shadow:0 2px 14px #32164b55}.amxbar button{background:none;color:white;border:0;flex:1;padding:8px 1px;font-size:13px;cursor:pointer}.amxbar b{display:block;font-size:22px}.amxpanel{display:none;position:fixed;inset:0;z-index:75;background:white;overflow:auto;padding:20px 16px 90px;color:#33243d}.amxpanel.open{display:block}.amxpanel h2{color:#7136a8}.amxtabs{display:flex;overflow:auto;gap:8px;padding:10px 0}.amxtabs button,.amxbtn{border:1px solid #d8c2e8;border-radius:20px;padding:10px 14px;background:white;color:#7136a8;white-space:nowrap;cursor:pointer}.amxtabs button.active,.amxbtn.primary{background:#7136a8;color:white}.amxcard{border-bottom:1px solid #eadff0;padding:15px 4px;display:flex;gap:12px;align-items:center}.amxcard img{width:64px;height:64px;border-radius:50%;object-fit:cover}.amxcard small{display:block;color:#665b70;margin-top:5px}.amxcard button{margin-left:auto}.amxprice{border-collapse:collapse;width:100%;font-size:14px}.amxprice td,.amxprice th{padding:10px 5px;border-bottom:1px solid #e6d9ee;text-align:left}.amxprice th{color:#7136a8}.amxnotice{background:#f5eafa;padding:14px;border-radius:12px}.amxextra{margin-left:8px}.amxinbox{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}.amxinbox button{font-size:13px}.amxcount{font-size:11px;color:#fff;background:#d94c87;border-radius:12px;padding:2px 5px}.amxback{margin-bottom:12px}
 `;document.head.append(css);
-const bar=document.createElement('nav');bar.className='amxbar';bar.setAttribute('aria-label','AMORA activity');bar.innerHTML='<button data-amx="likes"><b>♥</b>Likes</button><button data-amx="messages"><b>✉</b>Messages <span class="amxcount" id="amxUnread" hidden></span></button><button data-amx="favorites"><b>★</b>Favorites</button><button data-amx="views"><b>◉</b>Profile View</button>';
-document.body.append(bar);
-const panel=document.createElement('section');panel.className='amxpanel';panel.innerHTML='<button class="amxbtn amxback" id="amxClose">← Back</button><h2 id="amxTitle"></h2><div id="amxContent"></div>';document.body.append(panel);
+const bar=document.getElementById('amxBar');
+const panel=document.getElementById('amxPanel');
 const title=panel.querySelector('#amxTitle'),content=panel.querySelector('#amxContent');
 const esc=x=>{const d=document.createElement('div');d.textContent=String(x??'');return d.innerHTML};
 let current='', inbox=[], tab='received';
 const tabs={likes:[['liked_me','Liked Me'],['my_likes','My Likes'],['mutual_likes','Mutual Likes']],favorites:[['favorite_me',"I'm Their Favorite"],['my_favorites','My Favorites'],['mutual_favorites','Mutual Favorites']],views:[['viewed_me','Viewed My Profile'],['my_views','Profiles I Viewed']]};
 function close(){panel.classList.remove('open');current=''}
 panel.querySelector('#amxClose').onclick=close;
-bar.onclick=e=>{const b=e.target.closest('[data-amx]');if(!b)return;const k=b.dataset.amx;if(k==='messages'){close();document.querySelector('button[data-page="inbox"]')?.click();setTimeout(()=>{document.querySelector('.mobile-bottom')?.style.setProperty('display','none','important');document.querySelector('.amxbar').style.display='flex'},50);loadInbox()}else open(k)};
+bar.onclick=e=>{const b=e.target.closest('[data-amx]');if(!b)return;const k=b.dataset.amx;if(k==='messages'){close();document.querySelector('.side button[data-page="inbox"]')?.click();setTimeout(()=>{bar.style.display='flex'},50);loadInbox()}else open(k)};
 async function open(k){current=k;panel.classList.add('open');title.textContent=k==='views'?'Profile Views':k[0].toUpperCase()+k.slice(1);if(!tabs[k])return;content.innerHTML='<div class="amxtabs">'+tabs[k].map((t,i)=>'<button data-kind="'+t[0]+'" class="'+(!i?'active':'')+'">'+esc(t[1])+'</button>').join('')+'</div><div id="amxResults">Loading…</div>';content.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{content.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));activity(b.dataset.kind)});await activity(tabs[k][0])}
 async function activity(kind){const el=content.querySelector('#amxResults');el.textContent='Loading…';const {data,error}=await client.rpc('amora_activity',{p_kind:kind});if(error){el.textContent=error.message+' · Upgrade if required.';return}if(!data.length){el.textContent='No activity yet.';return}el.innerHTML=data.map(r=>{const p=r.profile||{};return '<article class="amxcard">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<div>👤</div>')+'<div><strong>'+esc(p.display_name||'AMORA member')+(p.age?', '+esc(p.age):'')+'</strong><small>'+esc(p.location||'')+'</small><small>'+new Date(r.activity_at).toLocaleString()+'</small></div><button class="amxbtn" data-fav="'+esc(p.id)+'">☆ Save</button></article>'}).join('')}
 async function action(a,id){const {error}=await client.rpc('amora_interaction',{p_action:a,p_target:id});if(error)alert(error.message);return !error}
 document.addEventListener('click',async e=>{const f=e.target.closest('[data-fav]');if(f){if(await action('favorite',f.dataset.fav))f.textContent='★ Saved';return}const v=e.target.closest('[data-view]');if(v)action('view',v.dataset.view)},true);
-const decorate=()=>{document.querySelectorAll('.member-card').forEach(c=>{const l=c.querySelector('[data-like]');if(!l||c.querySelector('.amxextra'))return;const b=document.createElement('button');b.className='secondary amxextra';b.textContent='☆ Favorite';b.onclick=async()=>{if(await action('favorite',l.dataset.like))b.textContent='★ Saved'};l.parentElement.append(b)});const old=document.querySelector('.mobile-bottom');if(old)old.style.display='none'};
+const decorate=()=>{document.querySelectorAll('.member-card').forEach(c=>{const l=c.querySelector('[data-like]');if(!l||c.querySelector('.amxextra'))return;const b=document.createElement('button');b.className='secondary amxextra';b.textContent='☆ Favorite';b.onclick=async()=>{if(await action('favorite',l.dataset.like))b.textContent='★ Saved'};l.parentElement.append(b)});bar.style.display='flex'};
 new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});decorate();
 async function loadInbox(){const {data,error}=await client.rpc('amora_inbox');if(error)return;inbox=data||[];const count=inbox.filter(x=>!x.is_trashed).reduce((n,x)=>n+Number(x.unread||0),0);const badge=document.getElementById('amxUnread');badge.hidden=!count;badge.textContent=count>99?'99+':count;decorateInbox()}
 function decorateInbox(){const list=document.getElementById('matchesList');if(!list||!list.children.length)return;let controls=document.getElementById('amxInboxTabs');if(!controls){controls=document.createElement('div');controls.id='amxInboxTabs';controls.className='amxinbox';list.before(controls)}controls.innerHTML=[['received','Received'],['sent','Sent'],['favorites','Favorites'],['trash','Trash']].map(x=>'<button class="amxbtn '+(tab===x[0]?'primary':'')+'" data-itab="'+x[0]+'">'+x[1]+'</button>').join('');controls.querySelectorAll('[data-itab]').forEach(b=>b.onclick=()=>{tab=b.dataset.itab;decorateInbox()});const rows=[...list.children].filter(x=>x.tagName==='BUTTON');rows.forEach((row,i)=>{const item=inbox[i];if(!item)return;row.hidden=tab==='trash'?!item.is_trashed:item.is_trashed||(tab==='favorites'&&!item.is_favorite);row.onclick=async()=>{await client.rpc('amora_conversation_state',{p_match:item.match_id,p_action:'read'});setTimeout(loadInbox,300)};if(!row.nextElementSibling?.classList.contains('amxinbox')){const box=document.createElement('div');box.className='amxinbox';row.after(box)}const box=row.nextElementSibling;box.hidden=row.hidden;box.innerHTML='<small>'+esc(item.last_message||'No messages yet')+(item.unread?' · '+item.unread+' unread':'')+'</small><button class="amxbtn" data-ia="favorite">☆</button><button class="amxbtn" data-ia="'+(item.is_trashed?'restore':'trash')+'">'+(item.is_trashed?'Restore':'Trash')+'</button>';box.querySelectorAll('[data-ia]').forEach(b=>b.onclick=async()=>{const {error}=await client.rpc('amora_conversation_state',{p_match:item.match_id,p_action:b.dataset.ia});if(error)alert(error.message);else loadInbox()})})}
