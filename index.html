@@ -427,6 +427,34 @@ footer h2{display:none!important}footer p{margin:3px!important}
 .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;width:48px!important;height:44px!important;min-width:48px!important;padding:0!important;border:1px solid #e6dce8!important;border-radius:7px!important;background:#fff!important;color:#4b0755!important;font-size:0!important;box-shadow:none!important}
 .menu-toggle::before{content:"☰";font-size:27px!important;line-height:1!important;font-weight:700!important}
 @media(max-width:850px){.menu-toggle{width:44px!important;height:44px!important;min-width:44px!important;border-radius:6px!important}}
+</style><style id="amora-hidden-drawer-upgrade-panel">
+/* The square menu control is the only entry point to the side drawer. */
+.shell{display:block!important;max-width:1400px!important;margin:18px auto!important;padding:0 14px 80px!important}
+.main{display:block!important;grid-column:auto!important;width:100%!important;min-width:0!important;padding-bottom:80px!important}
+#amoraDrawer.side{display:none!important;position:fixed!important;top:0!important;bottom:0!important;left:0!important;width:min(84vw,340px)!important;max-width:340px!important;max-height:100dvh!important;overflow-y:auto!important;z-index:120!important;background:#fff!important;box-shadow:5px 0 28px #160b1e35!important;border:0!important;border-radius:0!important;padding:0 0 max(10px,env(safe-area-inset-bottom))!important}
+#amoraDrawer.side.menu-open{display:flex!important;flex-direction:column!important}
+#amoraDrawer .amora-drawer-main{display:flex!important;flex-direction:column!important;flex:none!important}
+#amoraDrawer .amora-drawer-brand button{display:block!important}
+#menuShade{display:none!important;position:fixed!important;inset:0!important;background:#0007!important;z-index:119!important}
+#menuShade.open{display:block!important}
+#menuToggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;z-index:5!important;width:48px!important;height:44px!important;min-width:48px!important;padding:0!important;border:1px solid #e6dce8!important;border-radius:7px!important;background:#fff!important;color:#4b0755!important;font-size:0!important}
+#menuToggle::before{content:"☰";font-size:27px!important;line-height:1!important;font-weight:700!important}
+.amora-drawer-upgrade{cursor:pointer!important}
+.amora-drawer-upgrade .upgrade-chevron{margin-left:auto!important;font-size:21px!important;font-weight:900!important;transition:transform .2s ease!important}
+#amoraUpgradeToggle[aria-expanded="true"] .upgrade-chevron{transform:rotate(180deg)!important}
+.amora-upgrade-details{display:block!important;background:#f7f4f8!important;padding:12px 12px 14px!important;border-top:1px solid #d8ebcc!important}
+.amora-upgrade-details[hidden]{display:none!important}
+.amora-cost-title{font-size:10px!important;letter-spacing:.8px!important;font-weight:900!important;color:#65536a!important;margin:0 0 8px!important}
+.amora-cost-row{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;padding:8px 2px!important;border-bottom:1px solid #e7dfe9!important;color:#423647!important;font-size:12px!important}
+.amora-cost-row strong{white-space:nowrap!important;color:#4b0755!important;font-size:12px!important}
+.amora-compare-button{display:block!important;width:100%!important;margin-top:11px!important;padding:10px 8px!important;border:0!important;border-radius:7px!important;background:#4b0755!important;color:#fff!important;font-weight:800!important;font-size:13px!important}
+@media(max-width:850px){
+ .shell{display:block!important;width:100%!important;margin:0!important;padding:0 0 75px!important}
+ .main{width:100%!important;padding:0 0 75px!important}
+ #amoraDrawer.side{width:min(84vw,340px)!important;max-width:340px!important;top:0!important;bottom:0!important}
+ #menuToggle{width:44px!important;height:44px!important;min-width:44px!important;border-radius:6px!important}
+ .amxbar{left:0!important;right:0!important;bottom:0!important}
+}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
@@ -445,7 +473,14 @@ footer h2{display:none!important}footer p{margin:3px!important}
 <button type="button" data-logout id="drawerLogout" class="hidden"><span>↪</span> Logout</button>
 <button type="button" data-page="login" id="drawerLogin"><span>⇥</span> Login</button>
 </div>
-<button type="button" class="amora-drawer-upgrade" data-page="membership"><span class="upgrade-arrow">↑</span><span><strong>UPGRADE NOW!</strong><small>Compare Membership</small></span></button>
+<button type="button" class="amora-drawer-upgrade" id="amoraUpgradeToggle" aria-expanded="false" aria-controls="amoraUpgradeDetails"><span class="upgrade-arrow">↑</span><span><strong>UPGRADE NOW!</strong></span><span class="upgrade-chevron" aria-hidden="true">⌄</span></button>
+<div class="amora-upgrade-details" id="amoraUpgradeDetails" hidden>
+<div class="amora-cost-title">SUBSCRIPTION COSTS</div>
+<div class="amora-cost-row"><span>Free</span><strong>$0 / month</strong></div>
+<div class="amora-cost-row"><span>AMORA Gold</span><strong>$9.99 / month</strong></div>
+<div class="amora-cost-row"><span>AMORA Platinum</span><strong>$19.99 / month</strong></div>
+<button type="button" class="amora-compare-button" data-page="membership">Compare Membership →</button>
+</div>
 </aside>
 <div class="menu-shade" id="menuShade"></div>
 <main class="main">
@@ -506,6 +541,7 @@ function closeAmoraDrawer(){$("amoraDrawer").classList.remove("menu-open");$("me
 $("menuToggle").onclick=()=>{const opening=!$("amoraDrawer").classList.contains("menu-open");$("amoraDrawer").classList.toggle("menu-open",opening);$("menuShade").classList.toggle("open",opening);$("menuToggle").setAttribute("aria-expanded",String(opening))};
 $("menuShade").onclick=closeAmoraDrawer;
 $("drawerClose").onclick=closeAmoraDrawer;
+$("amoraUpgradeToggle").addEventListener("click",()=>{const expanded=$("amoraUpgradeToggle").getAttribute("aria-expanded")==="true";$("amoraUpgradeToggle").setAttribute("aria-expanded",String(!expanded));$("amoraUpgradeDetails").hidden=expanded;$("amoraDrawer").classList.toggle("upgrade-expanded",!expanded)});
 $("amoraDrawer").addEventListener("click",e=>{const b=e.target.closest("[data-amx]");if(b){closeAmoraDrawer();const barButton=document.querySelector('#amxBar [data-amx="'+b.dataset.amx+'"]');if(barButton)barButton.click()}});
 
 function updateNavigation(){const logged=!!currentUser;for(const id of ["inboxNav","profileNav","logoutNav","mobileProfileNav","mobileLogoutNav","drawerProfile","drawerLogout"])$(id).classList.toggle("hidden",!logged);$("drawerLogin").classList.toggle("hidden",logged);document.querySelectorAll("[data-logout]").forEach(el=>el.classList.toggle("hidden",!logged));$("loginNav").classList.toggle("hidden",logged);document.querySelectorAll('.side [data-page="register"]').forEach(el=>el.classList.toggle("hidden",logged))}
