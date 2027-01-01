@@ -295,6 +295,15 @@ footer h2{display:none!important}footer p{margin:3px!important}
 </style><style id="amora-nav-responsive-fix">
 @media(min-width:901px){.amxbar{display:none!important}}
 @media(max-width:900px){.amxbar{display:flex!important}}
+</style><style id="amora-account-navigation">
+.amxbar{display:flex!important;align-items:stretch!important;justify-content:space-around!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+.amxbar button{min-width:58px!important;flex:1 0 0!important;white-space:nowrap!important;font-size:11px!important;padding:6px 2px!important;color:#5b5260!important}
+.amxbar button b{font-size:20px!important;line-height:24px!important}
+.amxbar button[data-page="membership"]{color:#c51d7c!important;font-weight:800!important}
+.amxbar button[data-logout]{color:#b42332!important}
+.amxbar .hidden{display:none!important}
+@media(min-width:901px){.amxbar{display:none!important}}
+@media(max-width:900px){.amxbar{display:flex!important}}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
@@ -343,6 +352,9 @@ footer h2{display:none!important}footer p{margin:3px!important}
 <button type="button" data-amx="messages"><b>✉</b>Messages <span class="amxcount" id="amxUnread" hidden></span></button>
 <button type="button" data-amx="favorites"><b>★</b>Favorites</button>
 <button type="button" data-amx="views"><b>◉</b>Profile View</button>
+<button type="button" data-page="membership"><b>★</b>Premium</button>
+<button type="button" data-page="profile" id="mobileProfileNav" class="hidden"><b>☻</b>My Profile</button>
+<button type="button" data-logout id="mobileLogoutNav" class="hidden"><b>↪</b>Logout</button>
 </nav>
 <section class="amxpanel" id="amxPanel"><button class="amxbtn amxback" id="amxClose">← Back</button><h2 id="amxTitle"></h2><div id="amxContent"></div></section>
 <script>
@@ -358,7 +370,7 @@ function showPage(page){if(["profile","inbox"].includes(page)&&!currentUser)page
 document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)showPage(b.dataset.page)});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("span[data-page]")){e.preventDefault();showPage(e.target.dataset.page)}});
 $("menuToggle").onclick=()=>{const open=$("nav").classList.toggle("open");$("menuToggle").setAttribute("aria-expanded",String(open))};
-function updateNavigation(){const logged=!!currentUser;for(const id of ["inboxNav","profileNav","logoutNav"])$(id).classList.toggle("hidden",!logged);document.querySelectorAll("[data-logout]").forEach(el=>el.classList.toggle("hidden",!logged));$("loginNav").classList.toggle("hidden",logged);document.querySelectorAll('.side [data-page="register"]').forEach(el=>el.classList.toggle("hidden",logged))}
+function updateNavigation(){const logged=!!currentUser;for(const id of ["inboxNav","profileNav","logoutNav","mobileProfileNav","mobileLogoutNav"])$(id).classList.toggle("hidden",!logged);document.querySelectorAll("[data-logout]").forEach(el=>el.classList.toggle("hidden",!logged));$("loginNav").classList.toggle("hidden",logged);document.querySelectorAll('.side [data-page="register"]').forEach(el=>el.classList.toggle("hidden",logged))}
 async function ensureProfileExists(){if(!db||!currentUser)return;const {data,error}=await db.from("amora_public_profiles").select("id").eq("id",currentUser.id).maybeSingle();if(error)throw error;if(!data){const m=currentUser.user_metadata||{};const r=await db.from("amora_public_profiles").insert({id:currentUser.id,display_name:m.display_name||"AMORA Member",age:m.age?Number(m.age):null,location:m.location||"",bio:m.bio||"",updated_at:new Date().toISOString()});if(r.error)throw r.error}}
 async function saveProfileRecord(p,id){const {error}=await db.from("amora_public_profiles").upsert({id:currentUser.id,display_name:p.display_name,age:Number(p.age),location:p.location,bio:p.bio||"",updated_at:new Date().toISOString()},{onConflict:"id"});if(error)throw error;currentProfile={...p,id:currentUser.id};if(id)showStatus(id,"Your AMORA profile has been saved successfully.")}
 $("registerForm").onsubmit=async e=>{e.preventDefault();clearStatus("registerStatus");if(!requireDatabase("registerStatus"))return;const p={display_name:$("regName").value.trim(),age:Number($("regAge").value),location:$("regLocation").value.trim(),bio:$("regBio").value.trim()};if(!p.display_name||!p.location||p.age<18||p.age>100||$("regPassword").value.length<8){showStatus("registerStatus","Check your details and age.",true);return}const b=$("registerButton");b.disabled=true;b.textContent="Creating account...";try{const {data,error}=await db.auth.signUp({email:$("regEmail").value.trim(),password:$("regPassword").value,options:{data:p}});if(error)throw error;if(data.session&&data.user){currentUser=data.user;await saveProfileRecord(p,"registerStatus");updateNavigation();$("registerForm").reset();showPage("discover")}else showStatus("registerStatus","Check your email for the confirmation link, then return and log in.")}catch(err){showStatus("registerStatus",err.message,true)}finally{b.disabled=false;b.textContent="Create Account"}};
