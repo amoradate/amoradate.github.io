@@ -414,6 +414,19 @@ footer h2{display:none!important}footer p{margin:3px!important}
  .amxbar button{display:block!important;flex:1 1 25%!important;min-width:0!important;padding:4px 1px!important;font-size:10px!important;white-space:normal!important;color:#666!important}
  .amxbar button b{display:block!important;font-size:20px!important;line-height:22px!important}
 }
+</style><style id="amora-final-bottom-and-menu-icon">
+/* Four fixed activity shortcuts, in the requested order. */
+.amxbar{display:flex!important;align-items:stretch!important;justify-content:space-around!important}
+.amxbar button{flex:1 1 25%!important;min-width:0!important;white-space:normal!important}
+@media(max-width:850px){
+ .amxbar{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:66px!important;z-index:100!important;padding:4px 2px max(5px,env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #e5e2e7!important;box-shadow:0 -2px 8px #0000000a!important}
+ .amxbar button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;flex:1 1 25%!important;min-width:0!important;padding:3px 1px!important;font-size:11px!important;line-height:1.15!important}
+ .amxbar button b{display:block!important;font-size:23px!important;line-height:25px!important}
+ .amxpanel{padding-bottom:85px!important}
+}
+.menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;width:48px!important;height:44px!important;min-width:48px!important;padding:0!important;border:1px solid #e6dce8!important;border-radius:7px!important;background:#fff!important;color:#4b0755!important;font-size:0!important;box-shadow:none!important}
+.menu-toggle::before{content:"☰";font-size:27px!important;line-height:1!important;font-weight:700!important}
+@media(max-width:850px){.menu-toggle{width:44px!important;height:44px!important;min-width:44px!important;border-radius:6px!important}}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
@@ -432,11 +445,7 @@ footer h2{display:none!important}footer p{margin:3px!important}
 <button type="button" data-logout id="drawerLogout" class="hidden"><span>↪</span> Logout</button>
 <button type="button" data-page="login" id="drawerLogin"><span>⇥</span> Login</button>
 </div>
-<div class="amora-drawer-store">
-<div class="amora-play-badge" aria-label="AMORA Android app coming soon"><span class="play-mark">▶</span><span><small>AMORA ANDROID APP</small><strong>Google Play</strong></span></div>
-<span class="amora-coming">COMING SOON</span>
-</div>
-<button type="button" class="amora-drawer-upgrade" data-page="membership"><span class="upgrade-arrow">↑</span><span><strong>UPGRADE NOW!</strong><small>Stand Out From the Crowd</small></span></button>
+<button type="button" class="amora-drawer-upgrade" data-page="membership"><span class="upgrade-arrow">↑</span><span><strong>UPGRADE NOW!</strong><small>Compare Membership</small></span></button>
 </aside>
 <div class="menu-shade" id="menuShade"></div>
 <main class="main">
@@ -475,11 +484,10 @@ footer h2{display:none!important}footer p{margin:3px!important}
 .amxpanel.open{display:block}.amxpanel h2{color:#7136a8}
 </style>
 <nav class="amxbar" id="amxBar" aria-label="AMORA activity">
-<button type="button" data-amx="likes"><b>♥</b>Likes</button>
 <button type="button" data-amx="messages"><b>✉</b>Messages <span class="amxcount" id="amxUnread" hidden></span></button>
+<button type="button" data-amx="likes"><b>♥</b>Likes</button>
 <button type="button" data-amx="favorites"><b>★</b>Favorites</button>
 <button type="button" data-amx="views"><b>◉</b>Profile View</button>
-
 </nav>
 <section class="amxpanel" id="amxPanel"><button class="amxbtn amxback" id="amxClose">← Back</button><h2 id="amxTitle"></h2><div id="amxContent"></div></section>
 <script>
