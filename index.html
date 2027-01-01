@@ -345,6 +345,75 @@ footer h2{display:none!important}footer p{margin:3px!important}
  #amoraDrawer .upgrade-arrow{font-size:22px!important}
  #amoraDrawer .amora-drawer-upgrade strong,#amoraDrawer .amora-drawer-upgrade small{display:block!important}
 }
+</style><style id="amora-permanent-left-navigation">
+/* Keep the main account menu in a vertical left rail. The activity bar remains separate at the bottom. */
+@media(min-width:851px){
+ .shell{display:grid!important;grid-template-columns:205px minmax(0,1fr)!important;gap:20px!important;max-width:1400px!important;margin:18px auto!important;padding:0 14px 80px!important;align-items:start!important}
+ #amoraDrawer.side{display:flex!important;position:sticky!important;top:76px!important;align-self:start!important;flex-direction:column!important;width:205px!important;max-height:calc(100vh - 92px)!important;overflow-y:auto!important;background:#fff!important;border:1px solid #e8e1e9!important;border-radius:12px!important;padding:0 0 10px!important;box-shadow:0 2px 8px #28152a0d!important;z-index:10!important}
+ #amoraDrawer .amora-drawer-main{display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+ #amoraDrawer .amora-drawer-main>button{display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;min-height:48px!important;padding:11px 13px!important;border:0!important;border-bottom:1px solid #eee9ef!important;border-radius:0!important;background:#fff!important;color:#4b4650!important;text-align:left!important;font-size:14px!important;font-weight:600!important}
+ #amoraDrawer .amora-drawer-main>button span{width:24px!important;flex:none!important;color:#6b536f!important;font-size:20px!important;text-align:center!important}
+ #amoraDrawer .amora-drawer-brand{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 13px!important;border-radius:0!important;background:#4b0755!important;color:white!important}
+ #amoraDrawer .amora-drawer-brand span{font-size:21px!important;font-weight:800!important}
+ #amoraDrawer .amora-drawer-brand b{color:#ed3a9b!important}
+ #amoraDrawer .amora-drawer-brand button{display:none!important}
+ #amoraDrawer .amora-drawer-store{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;padding:16px 6px!important;margin:auto 0 8px!important}
+ #amoraDrawer .amora-play-badge{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:calc(100% - 14px)!important;padding:9px 5px!important;border-radius:8px!important;background:#080808!important;color:#fff!important}
+ #amoraDrawer .play-mark{font-size:22px!important;color:#50d4a3!important}
+ #amoraDrawer .amora-play-badge small{display:block!important;font-size:8px!important}
+ #amoraDrawer .amora-play-badge strong{display:block!important;font-size:16px!important;color:#fff!important}
+ #amoraDrawer .amora-coming{font-size:10px!important;color:#766!important;font-weight:800!important}
+ #amoraDrawer .amora-drawer-upgrade{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;margin:0!important;padding:13px 9px!important;border:0!important;border-radius:0!important;background:#69b83e!important;color:#fff!important;text-align:left!important}
+ #amoraDrawer .upgrade-arrow{display:grid!important;place-items:center!important;width:37px!important;height:37px!important;flex:none!important;border:3px solid #151515!important;border-radius:50%!important;background:#fff!important;color:#111!important;font-size:24px!important;font-weight:900!important}
+ #amoraDrawer .amora-drawer-upgrade strong{display:block!important;font-size:15px!important}
+ #amoraDrawer .amora-drawer-upgrade small{display:block!important;font-size:11px!important;margin-top:3px!important}
+ .main{min-width:0!important;padding:0 0 80px!important}
+ .amxbar{display:flex!important;position:fixed!important;left:205px!important;right:0!important;bottom:0!important;z-index:80!important;height:65px!important}
+ .amxbar button{font-size:13px!important}
+}
+@media(max-width:850px){
+ .shell{display:grid!important;grid-template-columns:142px minmax(0,1fr)!important;gap:0!important;max-width:100%!important;margin:0!important;padding:0 0 70px!important;align-items:start!important}
+ #amoraDrawer.side{display:flex!important;position:fixed!important;top:60px!important;bottom:65px!important;left:0!important;width:142px!important;max-width:142px!important;overflow-y:auto!important;flex-direction:column!important;background:#fff!important;border-right:1px solid #e7e0e8!important;padding:0 0 6px!important;box-shadow:2px 0 8px #28152a0b!important;z-index:35!important}
+ #amoraDrawer .amora-drawer-main{display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+ #amoraDrawer .amora-drawer-brand{display:flex!important;align-items:center!important;justify-content:center!important;padding:12px 4px!important;min-height:48px!important;background:#4b0755!important;color:white!important}
+ #amoraDrawer .amora-drawer-brand span{font-size:17px!important;font-weight:800!important}
+ #amoraDrawer .amora-drawer-brand b{color:#ed3a9b!important}
+ #amoraDrawer .amora-drawer-brand button{display:none!important}
+ #amoraDrawer .amora-drawer-main>button{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:3px!important;width:100%!important;min-height:57px!important;padding:6px 3px!important;border:0!important;border-bottom:1px solid #eee9ef!important;border-radius:0!important;background:#fff!important;color:#4b4650!important;text-align:center!important;font-size:10px!important;line-height:1.15!important;font-weight:600!important;white-space:normal!important}
+ #amoraDrawer .amora-drawer-main>button span{width:auto!important;font-size:20px!important;line-height:23px!important;color:#6b536f!important}
+ #amoraDrawer .amora-drawer-main>button.hidden{display:none!important}
+ #amoraDrawer .amora-drawer-store{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:9px 3px!important;margin:auto 0 5px!important}
+ #amoraDrawer .amora-play-badge{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;width:calc(100% - 8px)!important;padding:5px 2px!important;border-radius:6px!important;background:#080808!important;color:#fff!important}
+ #amoraDrawer .play-mark{font-size:16px!important;color:#50d4a3!important}
+ #amoraDrawer .amora-play-badge small{display:block!important;font-size:6px!important;text-align:center!important}
+ #amoraDrawer .amora-play-badge strong{display:block!important;font-size:12px!important;color:#fff!important}
+ #amoraDrawer .amora-coming{font-size:7px!important;color:#766!important;font-weight:800!important;letter-spacing:.5px!important}
+ #amoraDrawer .amora-drawer-upgrade{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;width:100%!important;margin:0!important;padding:8px 3px!important;border:0!important;border-radius:0!important;background:#69b83e!important;color:#fff!important;text-align:center!important}
+ #amoraDrawer .upgrade-arrow{display:grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:none!important;border:2px solid #151515!important;border-radius:50%!important;background:#fff!important;color:#111!important;font-size:18px!important;font-weight:900!important}
+ #amoraDrawer .amora-drawer-upgrade strong{display:block!important;font-size:10px!important;line-height:1.1!important}
+ #amoraDrawer .amora-drawer-upgrade small{display:block!important;font-size:8px!important;line-height:1.1!important;margin-top:2px!important}
+ .menu-shade{display:none!important}
+ .main{grid-column:2!important;min-width:0!important;width:100%!important;padding:0 0 75px!important}
+ .main .page{min-width:0!important}
+ .amora-reference-hero{padding:24px 7px 18px!important;min-height:125px!important}
+ .amora-reference-hero h1{font-size:clamp(19px,5vw,28px)!important}
+ .amora-reference-hero .hero-tagline{font-size:12px!important}
+ .home-community{padding:12px 5px!important}
+ #homeMemberGrid.member-grid,#memberGrid.member-grid{grid-template-columns:1fr!important;gap:10px!important;padding:0 5px 14px!important}
+ #homeMemberGrid .member-photo,#memberGrid .member-photo{aspect-ratio:1.05!important}
+ #homeMemberGrid .member-info,#memberGrid .member-info{padding:8px!important}
+ #homeMemberGrid .member-info h3,#memberGrid .member-info h3{font-size:15px!important}
+ #homeMemberGrid .bio,#memberGrid .bio{font-size:12px!important}
+ .join-banner{margin:12px 4px!important;padding:9px!important;gap:6px!important}
+ .join-globe{width:32px!important;height:32px!important;font-size:24px!important}
+ .join-copy h2{font-size:16px!important}
+ .join-copy p{font-size:10px!important}
+ .join-cta{font-size:10px!important;padding:8px!important}
+ .home-values{font-size:10px!important;gap:4px!important;padding:9px 2px 12px!important}
+ .amxbar{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:80!important;height:65px!important;padding:4px 2px max(5px,env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #e6e7eb!important}
+ .amxbar button{display:block!important;flex:1 1 25%!important;min-width:0!important;padding:4px 1px!important;font-size:10px!important;white-space:normal!important;color:#666!important}
+ .amxbar button b{display:block!important;font-size:20px!important;line-height:22px!important}
+}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
@@ -410,9 +479,7 @@ footer h2{display:none!important}footer p{margin:3px!important}
 <button type="button" data-amx="messages"><b>✉</b>Messages <span class="amxcount" id="amxUnread" hidden></span></button>
 <button type="button" data-amx="favorites"><b>★</b>Favorites</button>
 <button type="button" data-amx="views"><b>◉</b>Profile View</button>
-<button type="button" data-page="membership"><b>★</b>Premium</button>
-<button type="button" data-page="profile" id="mobileProfileNav" class="hidden"><b>☻</b>My Profile</button>
-<button type="button" data-logout id="mobileLogoutNav" class="hidden"><b>↪</b>Logout</button>
+
 </nav>
 <section class="amxpanel" id="amxPanel"><button class="amxbtn amxback" id="amxClose">← Back</button><h2 id="amxTitle"></h2><div id="amxContent"></div></section>
 <script>
