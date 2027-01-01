@@ -455,6 +455,38 @@ footer h2{display:none!important}footer p{margin:3px!important}
  #menuToggle{width:44px!important;height:44px!important;min-width:44px!important;border-radius:6px!important}
  .amxbar{left:0!important;right:0!important;bottom:0!important}
 }
+</style><style id="amora-reference-header-and-compact-drawer">
+/* Match the reference header: hamburger left, AMORA centered, square line icon right. */
+header{background:#32104a!important}
+header .top{display:grid!important;grid-template-columns:48px minmax(0,1fr) 48px!important;align-items:center!important;justify-content:initial!important;gap:8px!important;width:100%!important;min-height:66px!important;height:66px!important;padding:0 14px!important}
+header .menu-toggle{grid-column:1!important;grid-row:1!important;order:0!important;justify-self:start!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#fff!important;font-size:0!important}
+header .menu-toggle::before{content:"☰"!important;font-size:31px!important;line-height:1!important;color:#fff!important;font-weight:400!important}
+header .logo{grid-column:2!important;grid-row:1!important;justify-self:center!important;width:100%!important;flex:none!important;margin:0!important;text-align:center!important;color:#fff!important;font-size:27px!important;font-weight:850!important;letter-spacing:.4px!important;white-space:nowrap!important}
+header .logo span{color:#ed3b9a!important}
+header .amora-filter{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#fff!important;font-size:0!important}
+header .amora-filter::before{content:"☷"!important;font-size:34px!important;line-height:1!important;color:#fff!important;font-weight:700!important}
+header #nav{display:none!important}
+#amoraDrawer.side{width:min(76vw,285px)!important;max-width:285px!important}
+#amoraDrawer .amora-drawer-main>button{font-size:18px!important;font-weight:650!important;line-height:1.22!important;min-height:52px!important;padding:12px 14px!important;gap:11px!important}
+#amoraDrawer .amora-drawer-main>button span{width:25px!important;font-size:21px!important;flex:none!important}
+#amoraDrawer .amora-drawer-brand span{font-size:23px!important}
+#amoraDrawer .amora-drawer-upgrade strong{font-size:17px!important}
+#amoraDrawer .amora-cost-row{font-size:13px!important}
+#amoraDrawer .amora-cost-row strong{font-size:13px!important}
+#amoraDrawer .amora-compare-button{font-size:14px!important}
+@media(max-width:850px){
+ header .top{grid-template-columns:44px minmax(0,1fr) 44px!important;min-height:66px!important;height:66px!important;padding:0 12px!important;gap:5px!important}
+ header .menu-toggle,header .amora-filter{width:40px!important;height:40px!important;min-width:40px!important}
+ header .menu-toggle::before{font-size:29px!important}
+ header .logo{font-size:25px!important}
+ header .amora-filter::before{font-size:32px!important}
+ #amoraDrawer.side{width:min(76vw,285px)!important;max-width:285px!important}
+ #amoraDrawer .amora-drawer-main>button{font-size:17px!important;min-height:50px!important;padding:11px 12px!important}
+}
+@media(max-width:360px){
+ header .logo{font-size:22px!important}
+ #amoraDrawer.side{width:min(80vw,275px)!important;max-width:275px!important}
+}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
