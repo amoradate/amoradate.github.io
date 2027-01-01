@@ -447,5 +447,41 @@ setInterval(loadInbox,30000);client.auth.onAuthStateChange(()=>setTimeout(loadIn
 <script>
 (function(){const page=new URLSearchParams(location.search).get('page');const allowed=['home','discover','login','register','membership'];if(page&&allowed.includes(page)&&typeof showPage==='function'){showPage(page)}})();
 </script>
+<script id="amora-logout-capture-fix">
+(function(){
+  document.addEventListener("click",async function(event){
+    const button=event.target&&event.target.closest?event.target.closest("#logoutNav,[data-logout]"):null;
+    if(!button)return;
+    event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+    if(button.dataset.amoraLoggingOut==="1")return;
+    button.dataset.amoraLoggingOut="1";
+    const original=button.textContent;button.disabled=true;button.textContent="Logging out…";
+    try{
+      if(typeof presenceChannel!=="undefined"&&presenceChannel&&typeof db!=="undefined"&&db){
+        const channel=presenceChannel;presenceChannel=null;
+        try{await db.removeChannel(channel)}catch(ignore){}
+      }
+      if(typeof db!=="undefined"&&db){try{await db.auth.signOut({scope:"local"})}catch(ignore){}}
+      if(typeof currentUser!=="undefined")currentUser=null;
+      if(typeof currentProfile!=="undefined")currentProfile=null;
+      if(typeof allMembers!=="undefined")allMembers=[];
+      if(typeof activeMatch!=="undefined")activeMatch=null;
+      document.querySelectorAll(".page").forEach(function(page){page.classList.remove("active")});
+      const logoutPage=document.getElementById("logout");
+      if(logoutPage)logoutPage.classList.add("active");
+      const status=document.getElementById("logoutStatus");
+      if(status){status.textContent="You have successfully logged out of AMORA.";status.classList.remove("error");status.style.display="block"}
+      document.querySelectorAll("#logoutNav,[data-logout]").forEach(function(el){el.classList.add("hidden")});
+      const loginNav=document.getElementById("loginNav");if(loginNav)loginNav.classList.remove("hidden");
+      const nav=document.getElementById("nav");if(nav)nav.classList.remove("open");
+      const menuToggle=document.getElementById("menuToggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
+      window.scrollTo(0,0);
+    }catch(error){
+      const page=document.getElementById("logout");if(page){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});page.classList.add("active")}
+      const status=document.getElementById("logoutStatus");if(status){status.textContent="You have been signed out on this device.";status.style.display="block"}
+    }finally{button.disabled=false;button.dataset.amoraLoggingOut="0";button.textContent=original}
+  },true);
+})();
+</script>
 </body>
 </html>
