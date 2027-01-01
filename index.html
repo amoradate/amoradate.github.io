@@ -154,7 +154,26 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 @media screen and (max-width:850px){#membership{scroll-margin-top:80px}#membership .section-title{margin-top:16px;padding-top:8px}#membership .amora-account{scroll-margin-top:85px}html{scroll-padding-top:80px}}
 </style>
 <style>.amora-public-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:24px}.amora-public-links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--purple);font-weight:600;text-decoration:none}.amora-public-links a:hover{background:#f0e4f7;text-decoration:underline}.amora-public-links a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}</style>
-<style>.presence.online:before{background:#e60023!important;box-shadow:0 0 0 2px #ffd1d7}.amora-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.amora-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}</style><style>.amora-featured{margin:24px 12px;padding:18px;border:1px solid #ead8f1;border-radius:18px;background:#fff8fc;color:#38243f}.amora-featured h2{color:#7136a8}.amora-preview-note{font-size:13px;color:#694f70}.amora-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}.amora-feature-card{overflow:hidden;border:1px solid #e8d9ed;border-radius:12px;background:white}.amora-feature-card div{padding:10px}.amora-feature-card h3{font-size:17px;margin:0;color:#7136a8}.amora-feature-card p{font-size:13px;margin:6px 0}</style></head>
+<style>.presence.online:before{background:#e60023!important;box-shadow:0 0 0 2px #ffd1d7}.amora-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.amora-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}</style><style>.amora-featured{margin:24px 12px;padding:18px;border:1px solid #ead8f1;border-radius:18px;background:#fff8fc;color:#38243f}.amora-featured h2{color:#7136a8}.amora-preview-note{font-size:13px;color:#694f70}.amora-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}.amora-feature-card{overflow:hidden;border:1px solid #e8d9ed;border-radius:12px;background:white}.amora-feature-card div{padding:10px}.amora-feature-card h3{font-size:17px;margin:0;color:#7136a8}.amora-feature-card p{font-size:13px;margin:6px 0}</style><style id="amora-upgrade-comparison-styles">
+.amora-upgrade-comparison{margin:24px 0 8px;padding:20px;border:1px solid #eadfea;border-radius:16px;background:linear-gradient(145deg,#fff,#fcf5fb);color:#33243d}
+.amora-upgrade-intro{text-align:center;margin-bottom:18px}
+.amora-upgrade-kicker{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#b72e83}
+.amora-upgrade-intro h2{margin:7px 0;color:#7136a8;font-size:25px}
+.amora-upgrade-intro p{margin:0;color:#6d6470;font-size:14px;line-height:1.5}
+.amora-compare-heading{margin:18px 0 10px;color:#4b245d;font-size:19px}
+.amora-compare-wrap{width:100%;overflow-x:auto;border:1px solid #e9e0eb;border-radius:10px;background:white}
+.amora-compare-table{width:100%;min-width:480px;border-collapse:collapse;font-size:13px}
+.amora-compare-table th,.amora-compare-table td{padding:11px 9px;border-bottom:1px solid #eee8ef;text-align:center;vertical-align:middle}
+.amora-compare-table thead th{background:#7136a8;color:white;font-weight:750}
+.amora-compare-table thead th:first-child,.amora-compare-table tbody th{text-align:left}
+.amora-compare-table tbody th{font-weight:650;color:#493b4d;background:#fcf9fc}
+.amora-compare-table tbody td{color:#514657}
+.amora-compare-table tbody tr:last-child th,.amora-compare-table tbody tr:last-child td{font-weight:800;color:#7136a8;border-bottom:0}
+.amora-compare-note{font-size:12px;line-height:1.5;color:#716775;margin:10px 0 14px}
+.amora-upgrade-actions{display:flex;flex-wrap:wrap;gap:10px}
+.amora-upgrade-actions button{flex:1 1 160px}
+@media(max-width:600px){.amora-upgrade-comparison{padding:14px 10px;margin-top:18px}.amora-upgrade-intro h2{font-size:22px}.amora-compare-table{font-size:12px}.amora-compare-table th,.amora-compare-table td{padding:9px 7px}}
+</style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
 <button data-page="home">Home</button><button data-page="discover">Discover</button><button data-page="register">Join</button><button id="loginNav" data-page="login">Login</button><button id="inboxNav" data-page="inbox" class="hidden">Messages</button><button id="profileNav" data-page="profile" class="hidden">My Profile</button><button data-page="membership">Premium</button><button type="button" id="logoutNav" class="hidden">↪ Logout</button>
@@ -172,7 +191,36 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 <section id="membership" class="page"><div class="section-title"><h2>AMORA Membership</h2><p>Find your person, your way.</p></div><div class="card amora-membership"><div class="amora-account"><span>YOUR MEMBERSHIP</span><h3 id="amoraPlan">Free</h3><p id="amoraSubscriptionStatus" role="status">Checking membership…</p><button type="button" class="secondary" id="amoraRefresh">Refresh membership</button></div><p id="amoraBillingNote" role="status" class="muted">Pesapal sandbox checkout only. No real charges will be made.</p><div class="amora-plans">
 <article class="amora-plan"><h3>Free</h3><p class="amora-price">$0 <small>/ month</small></p><ul><li>Discover members</li><li>Create your profile</li><li>Send likes</li><li>Chat with mutual matches</li></ul><button type="button" class="secondary full" data-amora-plan="free">Current free option</button></article>
 <article class="amora-plan gold"><span class="badge">POPULAR</span><h3>AMORA Gold</h3><p class="amora-price">$9.99 <small>/ month</small></p><ul><li>Everything in Free</li><li>Unlimited likes (planned)</li><li>See who likes you (planned)</li><li>Advanced filters (planned)</li><li>Gold badge (planned)</li></ul><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="amoraRecurring-gold" style="margin-top:3px"> <span>Test automatic monthly card renewal (sandbox). By selecting this, I request recurring billing for this plan. Card authorization is subject to Pesapal; mobile money recurring charges are not offered here.</span></label><button type="button" class="primary full" data-amora-plan="gold" >Test checkout</button></article>
-<article class="amora-plan platinum"><span class="badge">EXCLUSIVE</span><h3>AMORA Platinum</h3><p class="amora-price">$19.99 <small>/ month</small></p><ul><li>Everything in Gold</li><li>Priority discovery (planned)</li><li>Monthly profile boost (planned)</li><li>Additional introductions (planned)</li><li>Platinum badge (planned)</li></ul><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="amoraRecurring-platinum" style="margin-top:3px"> <span>Test automatic monthly card renewal (sandbox). By selecting this, I request recurring billing for this plan. Card authorization is subject to Pesapal; mobile money recurring charges are not offered here.</span></label><button type="button" class="secondary full" data-amora-plan="platinum" >Test checkout</button></article></div><p class="muted">Prices in USD are proposed monthly prices, subject to change before launch. Recurring card billing is experimental in sandbox; scheduled renewals and cancellation have not been verified. No real charges. Subscription cancellation and payment history will be available when secure billing is connected.</p></div></section>
+<article class="amora-plan platinum"><span class="badge">EXCLUSIVE</span><h3>AMORA Platinum</h3><p class="amora-price">$19.99 <small>/ month</small></p><ul><li>Everything in Gold</li><li>Priority discovery (planned)</li><li>Monthly profile boost (planned)</li><li>Additional introductions (planned)</li><li>Platinum badge (planned)</li></ul><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="amoraRecurring-platinum" style="margin-top:3px"> <span>Test automatic monthly card renewal (sandbox). By selecting this, I request recurring billing for this plan. Card authorization is subject to Pesapal; mobile money recurring charges are not offered here.</span></label><button type="button" class="secondary full" data-amora-plan="platinum" >Test checkout</button></article></div>
+<section class="amora-upgrade-comparison" aria-labelledby="amoraUpgradeHeading">
+ <div class="amora-upgrade-intro">
+  <span class="amora-upgrade-kicker">MAKE MORE CONNECTIONS</span>
+  <h2 id="amoraUpgradeHeading">Upgrade Membership</h2>
+  <p>Choose the membership that matches how you want to connect with people on AMORA.</p>
+ </div>
+ <h3 class="amora-compare-heading">Compare Membership</h3>
+ <div class="amora-compare-wrap">
+  <table class="amora-compare-table">
+   <thead><tr><th scope="col">Features</th><th scope="col">Free</th><th scope="col">Gold</th><th scope="col">Platinum</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Discover members</th><td>Included</td><td>Included</td><td>Included</td></tr>
+    <tr><th scope="row">Create a profile</th><td>Included</td><td>Included</td><td>Included</td></tr>
+    <tr><th scope="row">Send likes</th><td>Included</td><td>Unlimited*</td><td>Unlimited*</td></tr>
+    <tr><th scope="row">Chat with mutual matches</th><td>Included</td><td>Included</td><td>Included</td></tr>
+    <tr><th scope="row">See who likes you</th><td>—</td><td>Planned</td><td>Planned</td></tr>
+    <tr><th scope="row">Advanced filters</th><td>—</td><td>Planned</td><td>Planned</td></tr>
+    <tr><th scope="row">Priority discovery and profile boost</th><td>—</td><td>—</td><td>Planned</td></tr>
+    <tr><th scope="row">Monthly price</th><td>$0</td><td>$9.99</td><td>$19.99</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="amora-compare-note">*Unlimited likes and other marked premium benefits are planned and are not yet active. Current checkout is Pesapal sandbox only; no real charges are made.</p>
+ <div class="amora-upgrade-actions">
+  <button type="button" class="primary" data-amora-plan="gold">Upgrade to Gold</button>
+  <button type="button" class="secondary" data-amora-plan="platinum">Upgrade to Platinum</button>
+ </div>
+</section>
+<p class="muted">Prices in USD are proposed monthly prices, subject to change before launch. Recurring card billing is experimental in sandbox; scheduled renewals and cancellation have not been verified. No real charges. Subscription cancellation and payment history will be available when secure billing is connected.</p></div></section>
 <dialog id="amxProfile" aria-labelledby="amxProfileTitle"><div class="amxrow"><h2 id="amxProfileTitle">Member profile</h2><button type="button" class="secondary" id="amxProfileClose" aria-label="Close profile">✕</button></div><div id="amxProfileBody"></div></dialog>
 </main>
 <aside class="right"><div class="panel"><h3>Your Account</h3><p>Welcome to AMORA</p><button class="primary full" data-page="login">Login</button><p>Not a member yet?</p><button class="secondary full" data-page="register">Join Now</button></div><div class="panel"><h3>Why Choose AMORA?</h3><p>✓ Real member accounts</p><p>✓ Worldwide connections</p><p>✓ Free & Premium options</p><p>✓ Meaningful relationships</p></div></aside>
