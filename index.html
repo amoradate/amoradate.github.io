@@ -176,6 +176,18 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 </style><style id="amora-upgrade-menu-bottom">
 .side .amora-upgrade-menu{margin-top:auto!important;padding-top:12px!important}
 .side .amora-upgrade-menu button[data-page="membership"]{width:100%!important;font-weight:850!important;letter-spacing:.45px!important;text-transform:uppercase!important}
+</style><style id="amora-green-upgrade-button">
+.side .amora-upgrade-menu{margin-top:auto!important;padding-top:14px!important}
+.side .amora-upgrade-menu button[data-page="membership"]{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:58px!important;padding:15px 12px!important;
+ border:0!important;border-radius:10px!important;background:#55ad35!important;
+ color:#fff!important;font-size:18px!important;font-weight:900!important;
+ letter-spacing:.55px!important;text-transform:uppercase!important;
+ box-shadow:0 3px 8px #2f7d252e!important
+}
+.side .amora-upgrade-menu button[data-page="membership"]:active{transform:translateY(1px)}
+@media(max-width:600px){.side .amora-upgrade-menu button[data-page="membership"]{min-height:60px!important;font-size:18px!important}}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
@@ -195,34 +207,7 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 <article class="amora-plan"><h3>Free</h3><p class="amora-price">$0 <small>/ month</small></p><ul><li>Discover members</li><li>Create your profile</li><li>Send likes</li><li>Chat with mutual matches</li></ul><button type="button" class="secondary full" data-amora-plan="free">Current free option</button></article>
 <article class="amora-plan gold"><span class="badge">POPULAR</span><h3>AMORA Gold</h3><p class="amora-price">$9.99 <small>/ month</small></p><ul><li>Everything in Free</li><li>Unlimited likes (planned)</li><li>See who likes you (planned)</li><li>Advanced filters (planned)</li><li>Gold badge (planned)</li></ul><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="amoraRecurring-gold" style="margin-top:3px"> <span>Test automatic monthly card renewal (sandbox). By selecting this, I request recurring billing for this plan. Card authorization is subject to Pesapal; mobile money recurring charges are not offered here.</span></label><button type="button" class="primary full" data-amora-plan="gold" >Test checkout</button></article>
 <article class="amora-plan platinum"><span class="badge">EXCLUSIVE</span><h3>AMORA Platinum</h3><p class="amora-price">$19.99 <small>/ month</small></p><ul><li>Everything in Gold</li><li>Priority discovery (planned)</li><li>Monthly profile boost (planned)</li><li>Additional introductions (planned)</li><li>Platinum badge (planned)</li></ul><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="amoraRecurring-platinum" style="margin-top:3px"> <span>Test automatic monthly card renewal (sandbox). By selecting this, I request recurring billing for this plan. Card authorization is subject to Pesapal; mobile money recurring charges are not offered here.</span></label><button type="button" class="secondary full" data-amora-plan="platinum" >Test checkout</button></article></div>
-<section class="amora-upgrade-comparison" aria-labelledby="amoraUpgradeHeading">
- <div class="amora-upgrade-intro">
-  <span class="amora-upgrade-kicker">MAKE MORE CONNECTIONS</span>
-  <h2 id="amoraUpgradeHeading">Upgrade Membership</h2>
-  <p>Choose the membership that matches how you want to connect with people on AMORA.</p>
- </div>
- <h3 class="amora-compare-heading">Compare Membership</h3>
- <div class="amora-compare-wrap">
-  <table class="amora-compare-table">
-   <thead><tr><th scope="col">Features</th><th scope="col">Free</th><th scope="col">Gold</th><th scope="col">Platinum</th></tr></thead>
-   <tbody>
-    <tr><th scope="row">Discover members</th><td>Included</td><td>Included</td><td>Included</td></tr>
-    <tr><th scope="row">Create a profile</th><td>Included</td><td>Included</td><td>Included</td></tr>
-    <tr><th scope="row">Send likes</th><td>Included</td><td>Unlimited*</td><td>Unlimited*</td></tr>
-    <tr><th scope="row">Chat with mutual matches</th><td>Included</td><td>Included</td><td>Included</td></tr>
-    <tr><th scope="row">See who likes you</th><td>—</td><td>Planned</td><td>Planned</td></tr>
-    <tr><th scope="row">Advanced filters</th><td>—</td><td>Planned</td><td>Planned</td></tr>
-    <tr><th scope="row">Priority discovery and profile boost</th><td>—</td><td>—</td><td>Planned</td></tr>
-    <tr><th scope="row">Monthly price</th><td>$0</td><td>$9.99</td><td>$19.99</td></tr>
-   </tbody>
-  </table>
- </div>
- <p class="amora-compare-note">*Unlimited likes and other marked premium benefits are planned and are not yet active. Current checkout is Pesapal sandbox only; no real charges are made.</p>
- <div class="amora-upgrade-actions">
-  <button type="button" class="primary" data-amora-plan="gold">Upgrade to Gold</button>
-  <button type="button" class="secondary" data-amora-plan="platinum">Upgrade to Platinum</button>
- </div>
-</section>
+
 <p class="muted">Prices in USD are proposed monthly prices, subject to change before launch. Recurring card billing is experimental in sandbox; scheduled renewals and cancellation have not been verified. No real charges. Subscription cancellation and payment history will be available when secure billing is connected.</p></div></section>
 <dialog id="amxProfile" aria-labelledby="amxProfileTitle"><div class="amxrow"><h2 id="amxProfileTitle">Member profile</h2><button type="button" class="secondary" id="amxProfileClose" aria-label="Close profile">✕</button></div><div id="amxProfileBody"></div></dialog>
 </main>
@@ -420,7 +405,7 @@ new MutationObserver(decorate).observe(document.body,{childList:true,subtree:tru
 async function loadInbox(){const session=await client.auth.getSession();if(!session.data?.session){inbox=[];const badge=document.getElementById('amxUnread');if(badge)badge.hidden=true;return}inboxUserId=session.data.session.user.id;const {data,error}=await client.rpc('amora_inbox_v2');if(error){showStatus('inboxStatus','Could not load messages: '+error.message,true);return}inbox=data||[];const count=inbox.filter(x=>!x.is_trashed).reduce((n,x)=>n+Number(x.unread||0),0);const badge=document.getElementById('amxUnread');badge.hidden=!count;badge.textContent=count>99?'99+':count;decorateInbox()}
 function decorateInbox(){const list=document.getElementById('matchesList');if(!list)return;let controls=document.getElementById('amxInboxTabs');if(!controls){controls=document.createElement('div');controls.id='amxInboxTabs';controls.className='amxinbox';list.before(controls)}controls.innerHTML=[['received','Received'],['sent','Sent'],['favorites','Favorites'],['trash','Trash']].map(x=>'<button class="amxbtn '+(tab===x[0]?'primary':'')+'" data-itab="'+x[0]+'">'+x[1]+'</button>').join('');controls.querySelectorAll('[data-itab]').forEach(b=>b.onclick=()=>{tab=b.dataset.itab;decorateInbox()});const uid=inboxUserId;const visible=inbox.filter(r=>{if(tab==='trash')return r.is_trashed;if(r.is_trashed)return false;if(tab==='favorites')return r.is_favorite;const sender=r.last_sender_id||r.sender_id;if(!sender)return false;return tab==='sent'?sender===uid:sender!==uid});list.replaceChildren();if(!visible.length){const p=document.createElement('p');p.className='amxempty';p.textContent=tab==='sent'&&inbox.some(r=>!r.last_sender_id&&!r.sender_id)?'Sent filtering needs sender information from the inbox service.':'No conversations in this folder yet.';list.append(p);return}visible.forEach(r=>{const p=r.profile||{};const row=document.createElement('article');row.className='amxcard';const name=p.display_name||r.display_name||'AMORA member';row.innerHTML='<div><strong>'+esc(name)+'</strong><small>'+esc(r.last_message||'Start a conversation')+(r.unread?' · '+Number(r.unread)+' unread':'')+'</small><div class="amxrow"><button type="button" class="amxbtn" data-open>Open chat</button><button type="button" class="amxbtn" data-state="favorite">'+(r.is_favorite?'★ Favorite':'☆ Favorite')+'</button><button type="button" class="amxbtn" data-state="'+(r.is_trashed?'restore':'trash')+'">'+(r.is_trashed?'Restore':'Trash')+'</button></div></div>';row.querySelector('[data-open]').onclick=async()=>{const {error}=await client.rpc('amora_conversation_state',{p_match:r.match_id,p_action:'read'});if(error){showStatus('inboxStatus',error.message,true);return}await openChat(r.match_id,name);loadInbox()};row.querySelectorAll('[data-state]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await client.rpc('amora_conversation_state',{p_match:r.match_id,p_action:b.dataset.state});if(error){showStatus('inboxStatus',error.message,true);b.disabled=false}else loadInbox()});list.append(row)})}
 setInterval(loadInbox,30000);client.auth.onAuthStateChange(()=>setTimeout(loadInbox,1000));
-const menu=document.querySelector('.side .panel');if(menu){const b=document.createElement('button');b.textContent='Compare memberships';b.onclick=()=>{current='plans';panel.classList.add('open');title.textContent='Compare Membership';content.innerHTML='<p class="amxnotice">Proposed AMORA tiers. Existing Pesapal checkout remains sandbox only.</p><table class="amxprice"><thead><tr><th>Feature</th><th>Free</th><th>Gold</th><th>Platinum</th><th>Diamond</th></tr></thead><tbody>'+[['Monthly price','$0','$9.99','$19.99','$39.99'],['Unlimited messages','—','Planned','Planned','Planned'],['See likes','—','Planned','Planned','Planned'],['See favorites and visitors','—','—','Planned','Planned'],['Profile boost','—','✓','✓','✓'],['Advanced filters','—','—','✓','✓'],['Priority messaging','—','—','—','✓']].map(r=>'<tr>'+r.map((x,i)=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</tbody></table><p>3 months: Gold $24.99 · Platinum $49.99 · Diamond $99.99</p><p>12 months: Gold $89.99 · Platinum $179.99 · Diamond $359.99</p><p>Diamond checkout and new billing durations are not yet enabled.</p>'};menu.append(b)}
+/* Removed the duplicate Compare Membership sidebar shortcut; subscription choices remain on the membership page. */
 })();
 </script>
 <script>
