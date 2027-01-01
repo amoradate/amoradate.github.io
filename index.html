@@ -188,13 +188,43 @@ nav #logoutNav:hover,.side [data-logout]:hover{background:#f9e5ed}
 }
 .side .amora-upgrade-menu button[data-page="membership"]:active{transform:translateY(1px)}
 @media(max-width:600px){.side .amora-upgrade-menu button[data-page="membership"]{min-height:60px!important;font-size:18px!important}}
+</style><style id="amora-upgrade-menu-comparison-styles">
+.side .amora-upgrade-menu{margin-top:auto!important}
+.side .amora-upgrade-menu #amoraUpgradeMenuToggle{background:#55ad35!important;color:#fff!important;font-size:19px!important;font-weight:900!important;min-height:62px!important;border-radius:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+.amora-upgrade-menu-details{margin-top:10px!important;padding:12px 8px!important;background:#fff!important;border:1px solid #e5dce8!important;border-radius:10px!important}
+.amora-upgrade-menu-details[hidden]{display:none!important}
+.amora-upgrade-menu-details h4{margin:2px 0 10px!important;color:#4b0755!important;font-size:16px!important}
+.amora-menu-table-wrap{width:100%!important;overflow-x:auto!important}
+.amora-menu-table{border-collapse:collapse!important;width:100%!important;min-width:440px!important;font-size:11px!important}
+.amora-menu-table th,.amora-menu-table td{padding:7px 5px!important;border-bottom:1px solid #eee!important;text-align:center!important}
+.amora-menu-table thead th{background:#4b0755!important;color:#fff!important}
+.amora-menu-table tbody th{text-align:left!important;color:#45354a!important}
+.amora-menu-note{font-size:10px!important;line-height:1.4!important;color:#766b78!important}
+.amora-open-membership{margin-top:8px!important;font-size:12px!important}
 </style></head>
 <body>
 <header><div class="top"><div class="logo" aria-label="AMORA">AMORA <span aria-hidden="true">♥</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">☰ Menu</button><button type="button" class="amora-filter" id="amoraFilter" aria-label="Search and filters">☷</button><nav id="nav" aria-label="Main navigation">
 <button data-page="home">Home</button><button data-page="discover">Discover</button><button data-page="register">Join</button><button id="loginNav" data-page="login">Login</button><button id="inboxNav" data-page="inbox" class="hidden">Messages</button><button id="profileNav" data-page="profile" class="hidden">My Profile</button><button data-page="membership">UPGRADE NOW</button><button type="button" id="logoutNav" class="hidden">↪ Logout</button>
 </nav></div></header>
 <div class="shell">
-<aside class="side"><div class="panel"><h3>Welcome to AMORA</h3><button data-page="home">⌂ Home</button><button data-page="discover">⌕ Discover</button><button data-page="register">Join / Register</button><button data-page="inbox">Messages & Matches</button><button data-page="profile">My Profile</button><button type="button" data-logout class="hidden">↪ Logout</button></div><div class="panel"><h3>Worldwide Community 🌍</h3><p>Connect with people around the world.</p><button class="primary" data-page="register">Join Today</button></div><div class="panel amora-upgrade-menu"><button class="primary full" data-page="membership">UPGRADE NOW</button></div></aside>
+<aside class="side"><div class="panel"><h3>Welcome to AMORA</h3><button data-page="home">⌂ Home</button><button data-page="discover">⌕ Discover</button><button data-page="register">Join / Register</button><button data-page="inbox">Messages & Matches</button><button data-page="profile">My Profile</button><button type="button" data-logout class="hidden">↪ Logout</button></div><div class="panel"><h3>Worldwide Community 🌍</h3><p>Connect with people around the world.</p><button class="primary" data-page="register">Join Today</button></div><div class="panel amora-upgrade-menu"><button class="primary full" type="button" id="amoraUpgradeMenuToggle" aria-expanded="false" aria-controls="amoraUpgradeMenuDetails">UPGRADE NOW <span aria-hidden="true">⌄</span></button>
+<div id="amoraUpgradeMenuDetails" class="amora-upgrade-menu-details" hidden>
+<h4>Compare Membership</h4>
+<div class="amora-menu-table-wrap"><table class="amora-menu-table">
+<thead><tr><th>Features</th><th>Free</th><th>Gold</th><th>Platinum</th></tr></thead>
+<tbody>
+<tr><th>Monthly price</th><td>$0</td><td>$9.99</td><td>$19.99</td></tr>
+<tr><th>Discover members</th><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th>Create profile</th><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th>Send likes</th><td>✓</td><td>Unlimited*</td><td>Unlimited*</td></tr>
+<tr><th>Chat with mutual matches</th><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th>See who likes you</th><td>—</td><td>Planned</td><td>Planned</td></tr>
+<tr><th>Advanced filters</th><td>—</td><td>Planned</td><td>Planned</td></tr>
+<tr><th>Priority discovery and profile boost</th><td>—</td><td>—</td><td>Planned</td></tr>
+</tbody></table></div>
+<p class="amora-menu-note">*Some premium features are planned and are not active yet.</p>
+<button type="button" class="primary full amora-open-membership" data-page="membership">View plans & upgrade</button>
+</div></div></aside>
 <div class="menu-shade" id="menuShade"></div>
 <main class="main">
 <section id="home" class="page active"><div class="hero brand-hero"><span class="brand-kicker">♥ AMORA · WORLDWIDE DATING</span><p class="brand-note">Meaningful connections start here.</p><h1>Find Your Person with AMORA</h1><p>Discover genuine people, build meaningful relationships and meet someone who shares your dreams.</p><div class="actions" style="justify-content:center"><button class="primary" data-page="register">Join AMORA ❤️</button><button class="secondary" data-page="discover">Discover Members</button></div></div><section class="amora-featured" aria-label="Community preview"><h2>Featured Profiles</h2><p>Explore the possibilities of international connections.</p><p class="amora-preview-note">Community preview: fictional example profiles. These are not real members and cannot receive likes or messages.</p><div class="amora-feature-grid"><article class="amora-feature-card"><div><h3>Amina, 28</h3><p>🌍 Uganda</p><p>I enjoy photography, nature walks and discovering new places. Kindness and meaningful conversations matter to me.</p></div></article><article class="amora-feature-card"><div><h3>David, 32</h3><p>🌍 United Kingdom</p><p>I enjoy technology, travelling and exploring different cultures. I appreciate humour and respectful conversations.</p></div></article><article class="amora-feature-card"><div><h3>Sofia, 27</h3><p>🌍 Spain</p><p>I love cooking, music, art and learning about different cultures and languages.</p></div></article><article class="amora-feature-card"><div><h3>James, 35</h3><p>🌍 Canada</p><p>I enjoy hiking, reading and outdoor adventures. I value patience and positive communication.</p></div></article><article class="amora-feature-card"><div><h3>Naledi, 30</h3><p>🌍 South Africa</p><p>I enjoy music, photography and discovering new places. Creativity and kindness inspire me.</p></div></article></div><p>Ready to meet real people? Join AMORA to connect with genuine members.</p><button type="button" class="primary" data-page="register">Join AMORA</button></section><div class="section-title"><h2>Why Choose AMORA?</h2></div><div class="card"><h3>❤️ Meaningful Connections</h3><p>Meet people interested in genuine relationships.</p><h3>🌍 Worldwide Community</h3><p>Discover members from different countries and cultures.</p><h3>🔒 Member Accounts</h3><p>Create and manage your own profile.</p></div><div class="section-title"><h2>Explore AMORA</h2><p>Find the right place to begin.</p></div><nav class="amora-public-links" aria-label="Explore AMORA"><a href="meet-people.html">Meet People</a><a href="login.html">Login</a><a href="join.html">Join AMORA</a><a href="international-dating.html">International Dating</a><a href="membership.html">Premium Membership</a><a href="how-it-works.html">How AMORA Works</a></nav></section>
@@ -411,5 +441,11 @@ setInterval(loadInbox,30000);client.auth.onAuthStateChange(()=>setTimeout(loadIn
 <script>
 (function(){const page=new URLSearchParams(location.search).get('page');const allowed=['home','discover','login','register','membership'];if(page&&allowed.includes(page)&&typeof showPage==='function'){showPage(page)}})();
 </script>
-</body>
+<script id="amora-upgrade-menu-toggle-script">
+document.addEventListener("DOMContentLoaded",function(){
+ const toggle=document.getElementById("amoraUpgradeMenuToggle");
+ const details=document.getElementById("amoraUpgradeMenuDetails");
+ if(toggle&&details){toggle.addEventListener("click",function(){const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));details.hidden=open;});}
+});
+</script></body>
 </html>
